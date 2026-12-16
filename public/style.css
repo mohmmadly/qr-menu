@@ -86,3 +86,9 @@ label { font-size: 14px; color: var(--muted); }
 .qrcard .qt { font-weight: 700; margin-top: 6px; }
 .qrcard .ql { font-size: 11px; word-break: break-all; color: #444; }
 @media print { body * { visibility: hidden; } #qrPrint, #qrPrint * { visibility: visible; } #qrPrint { position: absolute; inset: 0; } }
+
+/* cart review sheet */
+#cartOverlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 90; display: none; align-items: flex-end; justify-content: center; }
+#cartOverlay.show { display: flex; }
+#cartOverlay .sheet { background: var(--surface); color: var(--text); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 18px; }
+#cartbar .inner > div:first-child { cursor: pointer; }

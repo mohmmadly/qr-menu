@@ -199,6 +199,18 @@
   <button class="btn" id="klarClose" style="margin-top:18px;">OK</button>
 </div></div>
 
+<div id="cartOverlay"><div class="sheet">
+  <div class="row" style="justify-content:space-between;align-items:center;">
+    <h2 id="crTitle" style="margin:0;">Granska beställningen</h2>
+    <button class="btn ghost small" id="crClose">✕</button>
+  </div>
+  <div id="crLines"></div>
+  <input id="crNote" type="text" placeholder="Meddelande till köket (valfritt)" style="margin-top:12px;">
+  <div class="line" style="margin-top:10px;font-weight:700;"><span id="crTotalLabel">Totalt</span><span id="crTotal"></span></div>
+  <button class="btn" id="crSend" style="width:100%;margin-top:10px;">Skicka beställning</button>
+  <button class="btn ghost" id="crKeep" style="width:100%;margin-top:8px;">Fortsätt beställa</button>
+</div></div>
+
 <script src="/app.js"></script>
 </body>
 </html>

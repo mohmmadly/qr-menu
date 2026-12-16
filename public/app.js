@@ -29,9 +29,9 @@ function beep(times = 3, freq = 880) {
 
 /* ================= i18n (customer chrome) ================= */
 const I18N = {
-  sv: { menu: 'Meny', kitchen: 'Kök', owner: 'Restaurang', lunchTitle: 'Dagens lunch', lunchText: 'Måndag–fredag 11.00–15.00 · Alla rätter 129 kr inkl. dryck', allergy: 'Har du allergi mot något? Fråga personalen.', eatHere: 'Äta här', takeaway: 'Ta med', eatHereD: 'Beställ till ditt bord', takeawayD: 'Beställ för avhämtning', tableNum: 'Bordsnummer', yourName: 'Ditt namn (valfritt)', start: 'Fortsätt', openTab: 'Öppen nota', viewTab: 'Visa notan', hideTab: 'Dölj notan', reqBill: 'Be om notan', billSent: 'Personalen är på väg med notan', callStaff: 'Tillkalla personal', staffCalled: 'Personal tillkallad', leave: 'Lämna bordet', thanks: 'Tack för besöket!', thanksText: 'Notan är stängd. Välkommen åter!', review: 'Lämna gärna ett omdöme på Google', status: { ny: 'Mottagen', tillagas: 'Tillagas', klar: 'Klar', avbruten: 'Avbruten' }, pickup: 'HÄMTNUMMER', soundNote: 'Ha ljudet på så hör du när beställningen är klar', klarText: 'Din beställning är klar!', send: 'Skicka beställning', sent: 'Beställningen är skickad!', notePh: 'Meddelande till köket (valfritt)', total: 'Totalt', round: 'Omgång', all: 'Alla', table: 'Bord', qty: 'Antal', addExtras: 'Välj tillval', addedToTab: 'Tillagt på notan!', order: 'Beställ' },
-  en: { menu: 'Menu', kitchen: 'Kitchen', owner: 'Restaurant', lunchTitle: "Today's lunch", lunchText: 'Monday–Friday 11.00–15.00 · All dishes 129 kr incl. drink', allergy: 'Do you have an allergy? Please ask the staff.', eatHere: 'Eat here', takeaway: 'Takeaway', eatHereD: 'Order to your table', takeawayD: 'Order for pickup', tableNum: 'Table number', yourName: 'Your name (optional)', start: 'Continue', openTab: 'Open tab', viewTab: 'View the tab', hideTab: 'Hide the tab', reqBill: 'Ask for the bill', billSent: 'The staff is on the way with your bill', callStaff: 'Call staff', staffCalled: 'Staff called', leave: 'Leave the table', thanks: 'Thank you for your visit!', thanksText: 'The tab is closed. Welcome back!', review: 'Please leave us a Google review', status: { ny: 'Received', tillagas: 'Being prepared', klar: 'Ready', avbruten: 'Cancelled' }, pickup: 'PICKUP NUMBER', soundNote: 'Keep the sound on so you hear when your order is ready', klarText: 'Your order is ready!', send: 'Send order', sent: 'Order sent!', notePh: 'Message to the kitchen (optional)', total: 'Total', round: 'Round', all: 'All', table: 'Table', qty: 'Qty', addExtras: 'Choose extras', addedToTab: 'Added to your tab!', order: 'Order' },
-  ar: { menu: 'القائمة', kitchen: 'المطبخ', owner: 'المطعم', lunchTitle: 'غداء اليوم', lunchText: 'الاثنين–الجمعة 11.00–15.00 · كل الأطباق 129 كروناً شاملاً المشروب', allergy: 'هل لديك حساسية من شيء؟ اسأل الموظفين.', eatHere: 'أكل هنا', takeaway: 'أخذ معي', eatHereD: 'اطلب إلى طاولتك', takeawayD: 'اطلب للاستلام', tableNum: 'رقم الطاولة', yourName: 'اسمك (اختياري)', start: 'متابعة', openTab: 'حساب مفتوح', viewTab: 'عرض الحساب', hideTab: 'إخفاء الحساب', reqBill: 'طلب الفاتورة', billSent: 'الموظف في طريقه إليكم بالفاتورة', callStaff: 'استدعاء الموظف', staffCalled: 'تم استدعاء الموظف', leave: 'مغادرة الطاولة', thanks: 'شكراً لزيارتكم!', thanksText: 'أُغلق الحساب. أهلاً بكم من جديد!', review: 'قيّمنا على Google', status: { ny: 'تم الاستلام', tillagas: 'يُحضَّر', klar: 'جاهز', avbruten: 'ملغي' }, pickup: 'رقم الاستلام', soundNote: 'أبقِ الصوت يعمل لتسمع عندما يجهز طلبك', klarText: 'طلبك جاهز!', send: 'إرسال الطلب', sent: 'تم إرسال الطلب!', notePh: 'رسالة إلى المطبخ (اختياري)', total: 'المجموع', round: 'جولة', all: 'الكل', table: 'طاولة', qty: 'العدد', addExtras: 'اختر الإضافات', addedToTab: 'أُضيف إلى حسابك!', order: 'اطلب' },
+  sv: { menu: 'Meny', kitchen: 'Kök', owner: 'Restaurang', lunchTitle: 'Dagens lunch', lunchText: 'Måndag–fredag 11.00–15.00 · Alla rätter 129 kr inkl. dryck', allergy: 'Har du allergi mot något? Fråga personalen.', eatHere: 'Äta här', takeaway: 'Ta med', eatHereD: 'Beställ till ditt bord', takeawayD: 'Beställ för avhämtning', tableNum: 'Bordsnummer', yourName: 'Ditt namn (valfritt)', start: 'Fortsätt', openTab: 'Öppen nota', viewTab: 'Visa notan', hideTab: 'Dölj notan', reqBill: 'Be om notan', billSent: 'Personalen är på väg med notan', callStaff: 'Tillkalla personal', staffCalled: 'Personal tillkallad', leave: 'Lämna bordet', thanks: 'Tack för besöket!', thanksText: 'Notan är stängd. Välkommen åter!', review: 'Lämna gärna ett omdöme på Google', status: { ny: 'Mottagen', tillagas: 'Tillagas', klar: 'Klar', avbruten: 'Avbruten' }, pickup: 'HÄMTNUMMER', soundNote: 'Ha ljudet på så hör du när beställningen är klar', klarText: 'Din beställning är klar!', send: 'Skicka beställning', sent: 'Beställningen är skickad!', notePh: 'Meddelande till köket (valfritt)', total: 'Totalt', round: 'Omgång', all: 'Alla', table: 'Bord', qty: 'Antal', addExtras: 'Välj tillval', addedToTab: 'Tillagt på notan!', order: 'Beställ', review: 'Granska beställningen', remove: 'Ta bort', keep: 'Fortsätt beställa' },
+  en: { menu: 'Menu', kitchen: 'Kitchen', owner: 'Restaurant', lunchTitle: "Today's lunch", lunchText: 'Monday–Friday 11.00–15.00 · All dishes 129 kr incl. drink', allergy: 'Do you have an allergy? Please ask the staff.', eatHere: 'Eat here', takeaway: 'Takeaway', eatHereD: 'Order to your table', takeawayD: 'Order for pickup', tableNum: 'Table number', yourName: 'Your name (optional)', start: 'Continue', openTab: 'Open tab', viewTab: 'View the tab', hideTab: 'Hide the tab', reqBill: 'Ask for the bill', billSent: 'The staff is on the way with your bill', callStaff: 'Call staff', staffCalled: 'Staff called', leave: 'Leave the table', thanks: 'Thank you for your visit!', thanksText: 'The tab is closed. Welcome back!', review: 'Please leave us a Google review', status: { ny: 'Received', tillagas: 'Being prepared', klar: 'Ready', avbruten: 'Cancelled' }, pickup: 'PICKUP NUMBER', soundNote: 'Keep the sound on so you hear when your order is ready', klarText: 'Your order is ready!', send: 'Send order', sent: 'Order sent!', notePh: 'Message to the kitchen (optional)', total: 'Total', round: 'Round', all: 'All', table: 'Table', qty: 'Qty', addExtras: 'Choose extras', addedToTab: 'Added to your tab!', order: 'Order', review: 'Review your order', remove: 'Remove', keep: 'Keep ordering' },
+  ar: { menu: 'القائمة', kitchen: 'المطبخ', owner: 'المطعم', lunchTitle: 'غداء اليوم', lunchText: 'الاثنين–الجمعة 11.00–15.00 · كل الأطباق 129 كروناً شاملاً المشروب', allergy: 'هل لديك حساسية من شيء؟ اسأل الموظفين.', eatHere: 'أكل هنا', takeaway: 'أخذ معي', eatHereD: 'اطلب إلى طاولتك', takeawayD: 'اطلب للاستلام', tableNum: 'رقم الطاولة', yourName: 'اسمك (اختياري)', start: 'متابعة', openTab: 'حساب مفتوح', viewTab: 'عرض الحساب', hideTab: 'إخفاء الحساب', reqBill: 'طلب الفاتورة', billSent: 'الموظف في طريقه إليكم بالفاتورة', callStaff: 'استدعاء الموظف', staffCalled: 'تم استدعاء الموظف', leave: 'مغادرة الطاولة', thanks: 'شكراً لزيارتكم!', thanksText: 'أُغلق الحساب. أهلاً بكم من جديد!', review: 'قيّمنا على Google', status: { ny: 'تم الاستلام', tillagas: 'يُحضَّر', klar: 'جاهز', avbruten: 'ملغي' }, pickup: 'رقم الاستلام', soundNote: 'أبقِ الصوت يعمل لتسمع عندما يجهز طلبك', klarText: 'طلبك جاهز!', send: 'إرسال الطلب', sent: 'تم إرسال الطلب!', notePh: 'رسالة إلى المطبخ (اختياري)', total: 'المجموع', round: 'جولة', all: 'الكل', table: 'طاولة', qty: 'العدد', addExtras: 'اختر الإضافات', addedToTab: 'أُضيف إلى حسابك!', order: 'اطلب', review: 'مراجعة الطلب', remove: 'إزالة', keep: 'متابعة الطلب' },
 };
 let lang = localStorage.getItem('qm-lang') || 'sv';
 const T = () => I18N[lang] || I18N.sv;
@@ -122,8 +122,8 @@ function updateCartbar() {
     $('#cartSend').textContent = T().send;
   }
 }
-$('#cartSend').addEventListener('click', async () => {
-  if (!session || !cart.length) return;
+async function sendOrder() {
+  if (!session || !cart.length) return false;
   unlockAudio();
   try {
     if (session.mode === 'table') {
@@ -138,9 +138,57 @@ $('#cartSend').addEventListener('click', async () => {
       showKlarStyleConfirm(r.order);
       renderSession();
     }
-    cart = []; updateCartbar();
-  } catch (e) { alert(e.message); }
-});
+    cart = []; cartNote = ''; updateCartbar();
+    return true;
+  } catch (e) { alert(e.message); return false; }
+}
+$('#cartSend').addEventListener('click', sendOrder);
+
+/* ================= cart review ================= */
+function cartLineTotal(ci) {
+  const d = MENU.dishes.find(x => x.id === ci.dishId); if (!d) return 0;
+  const ex = ci.extras.reduce((a, eid) => { const e = (d.extras || []).find(x => x.id === eid); return a + (e ? e.price : 0); }, 0);
+  return ci.qty * (d.price + ex);
+}
+function renderCartLines() {
+  const box = $('#crLines');
+  if (!cart.length) { closeCartReview(); updateCartbar(); return; }
+  box.innerHTML = cart.map((ci, i) => {
+    const d = MENU.dishes.find(x => x.id === ci.dishId); if (!d) return '';
+    const exNames = ci.extras.map(eid => { const e = (d.extras || []).find(x => x.id === eid); return e ? `${esc(e.name)} (+${kr(e.price)})` : ''; }).filter(Boolean);
+    return `<div style="padding:8px 0;border-bottom:1px dashed var(--line);">
+      <div class="line" style="border-bottom:0;padding:0;"><span><b>${esc(d.name)}</b>${exNames.length ? `<div class="small muted">+ ${exNames.join(', ')}</div>` : ''}</span><span><b>${kr(cartLineTotal(ci))}</b></span></div>
+      <div class="qtyrow"><button data-cq="${i}|-1">−</button><span><b>${ci.qty}</b></span><button data-cq="${i}|1">+</button>
+      <button class="btn ghost small" style="margin-inline-start:auto;" data-rm="${i}">${T().remove}</button></div>
+    </div>`;
+  }).join('');
+  $('#crTotal').textContent = kr(cartTotal());
+  box.querySelectorAll('[data-cq]').forEach(b => b.addEventListener('click', () => {
+    const [i, delta] = b.dataset.cq.split('|'); const it = cart[Number(i)]; if (!it) return;
+    it.qty = Math.max(1, Math.min(20, it.qty + Number(delta)));
+    renderCartLines(); updateCartbar();
+  }));
+  box.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+    cart.splice(Number(b.dataset.rm), 1);
+    renderCartLines(); updateCartbar();
+  }));
+}
+function openCartReview() {
+  if (!cart.length) return;
+  $('#crTitle').textContent = T().review;
+  $('#crTotalLabel').textContent = T().total;
+  $('#crSend').textContent = T().send;
+  $('#crKeep').textContent = T().keep;
+  const note = $('#crNote'); note.placeholder = T().notePh; note.value = cartNote;
+  renderCartLines();
+  $('#cartOverlay').classList.add('show');
+}
+function closeCartReview() { $('#cartOverlay').classList.remove('show'); }
+$('#cartbar .inner > div').addEventListener('click', openCartReview);
+$('#crClose').addEventListener('click', closeCartReview);
+$('#crKeep').addEventListener('click', closeCartReview);
+$('#crNote').addEventListener('input', e => { cartNote = e.target.value; });
+$('#crSend').addEventListener('click', async () => { if (await sendOrder()) closeCartReview(); });
 function showKlarStyleConfirm(order) {
   $('#klarText').textContent = T().sent;
   $('#klarNum').innerHTML = `<div style="font-size:22px;">${T().pickup}</div>${order.pickupNumber}`;
@@ -216,6 +264,9 @@ function renderSessionTab(tab) {
     return;
   }
   thanksShown = false;
+  const prevNote = $('#orderNote');
+  const noteFocused = !!prevNote && document.activeElement === prevNote;
+  if (prevNote) cartNote = prevNote.value;
   el.innerHTML = `<div class="card">
     <h2>${T().table} ${tab.bord}</h2>
     <div class="sub">${T().openTab} · ${T().total}: <b>${kr(tab.total)}</b> · ${tab.orders.length} ${T().round.toLowerCase() === 'round' ? 'order(s)' : ''}</div>
@@ -228,7 +279,9 @@ function renderSessionTab(tab) {
     </div>
     <div class="small muted" style="margin-top:8px;">🔔 ${T().soundNote}</div>
   </div>`;
-  $('#orderNote').addEventListener('change', e => { cartNote = e.target.value; });
+  const noteInput = $('#orderNote');
+  noteInput.addEventListener('input', e => { cartNote = e.target.value; });
+  if (noteFocused) { noteInput.focus(); const v = noteInput.value; noteInput.value = ''; noteInput.value = v; }
   $('#btnBill').addEventListener('click', async () => { await api('/api/tab/request-bill', { body: { tabId: tab.id } }); pollCustomer(true); });
   $('#btnStaff').addEventListener('click', async () => { await api('/api/tab/call-staff', { body: { tabId: tab.id } }); pollCustomer(true); });
   $('#btnLeave').addEventListener('click', () => { session = null; saveSession(); cart = []; updateCartbar(); el.innerHTML = ''; renderEntry(); });
