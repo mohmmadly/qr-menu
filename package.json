@@ -1,0 +1,1 @@
+{"description":"Standalone QR menu + table ordering system for restaurants (demo copy of the Muse artifact 'digital-meny-demo'). Zero dependencies — plain Node.js.","engines":{"node":">=18"},"main":"server.js","name":"qr-menu-standalone","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
