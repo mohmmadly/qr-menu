@@ -29,9 +29,9 @@ function beep(times = 3, freq = 880) {
 
 /* ================= i18n (customer chrome) ================= */
 const I18N = {
-  sv: { menu: 'Meny', kitchen: 'Kök', owner: 'Restaurang', lunchTitle: 'Dagens lunch', lunchText: 'Måndag–fredag 11.00–15.00 · Alla rätter 129 kr inkl. dryck', allergy: 'Har du allergi mot något? Fråga personalen.', eatHere: 'Äta här', takeaway: 'Ta med', eatHereD: 'Beställ till ditt bord', takeawayD: 'Beställ för avhämtning', tableNum: 'Bordsnummer', yourName: 'Ditt namn (valfritt)', start: 'Fortsätt', openTab: 'Öppen nota', viewTab: 'Visa notan', hideTab: 'Dölj notan', reqBill: 'Be om notan', billSent: 'Personalen är på väg med notan', callStaff: 'Tillkalla personal', staffCalled: 'Personal tillkallad', leave: 'Lämna bordet', thanks: 'Tack för besöket!', thanksText: 'Notan är stängd. Välkommen åter!', review: 'Lämna gärna ett omdöme på Google', status: { ny: 'Mottagen', tillagas: 'Tillagas', klar: 'Klar', avbruten: 'Avbruten' }, pickup: 'HÄMTNUMMER', soundNote: 'Ha ljudet på så hör du när beställningen är klar', klarText: 'Din beställning är klar!', send: 'Skicka beställning', sent: 'Beställningen är skickad!', notePh: 'Meddelande till köket (valfritt)', total: 'Totalt', round: 'Omgång', all: 'Alla', table: 'Bord', qty: 'Antal', addExtras: 'Välj tillval', addedToTab: 'Tillagt på notan!', order: 'Beställ', review: 'Granska beställningen', remove: 'Ta bort', keep: 'Fortsätt beställa' },
-  en: { menu: 'Menu', kitchen: 'Kitchen', owner: 'Restaurant', lunchTitle: "Today's lunch", lunchText: 'Monday–Friday 11.00–15.00 · All dishes 129 kr incl. drink', allergy: 'Do you have an allergy? Please ask the staff.', eatHere: 'Eat here', takeaway: 'Takeaway', eatHereD: 'Order to your table', takeawayD: 'Order for pickup', tableNum: 'Table number', yourName: 'Your name (optional)', start: 'Continue', openTab: 'Open tab', viewTab: 'View the tab', hideTab: 'Hide the tab', reqBill: 'Ask for the bill', billSent: 'The staff is on the way with your bill', callStaff: 'Call staff', staffCalled: 'Staff called', leave: 'Leave the table', thanks: 'Thank you for your visit!', thanksText: 'The tab is closed. Welcome back!', review: 'Please leave us a Google review', status: { ny: 'Received', tillagas: 'Being prepared', klar: 'Ready', avbruten: 'Cancelled' }, pickup: 'PICKUP NUMBER', soundNote: 'Keep the sound on so you hear when your order is ready', klarText: 'Your order is ready!', send: 'Send order', sent: 'Order sent!', notePh: 'Message to the kitchen (optional)', total: 'Total', round: 'Round', all: 'All', table: 'Table', qty: 'Qty', addExtras: 'Choose extras', addedToTab: 'Added to your tab!', order: 'Order', review: 'Review your order', remove: 'Remove', keep: 'Keep ordering' },
-  ar: { menu: 'القائمة', kitchen: 'المطبخ', owner: 'المطعم', lunchTitle: 'غداء اليوم', lunchText: 'الاثنين–الجمعة 11.00–15.00 · كل الأطباق 129 كروناً شاملاً المشروب', allergy: 'هل لديك حساسية من شيء؟ اسأل الموظفين.', eatHere: 'أكل هنا', takeaway: 'أخذ معي', eatHereD: 'اطلب إلى طاولتك', takeawayD: 'اطلب للاستلام', tableNum: 'رقم الطاولة', yourName: 'اسمك (اختياري)', start: 'متابعة', openTab: 'حساب مفتوح', viewTab: 'عرض الحساب', hideTab: 'إخفاء الحساب', reqBill: 'طلب الفاتورة', billSent: 'الموظف في طريقه إليكم بالفاتورة', callStaff: 'استدعاء الموظف', staffCalled: 'تم استدعاء الموظف', leave: 'مغادرة الطاولة', thanks: 'شكراً لزيارتكم!', thanksText: 'أُغلق الحساب. أهلاً بكم من جديد!', review: 'قيّمنا على Google', status: { ny: 'تم الاستلام', tillagas: 'يُحضَّر', klar: 'جاهز', avbruten: 'ملغي' }, pickup: 'رقم الاستلام', soundNote: 'أبقِ الصوت يعمل لتسمع عندما يجهز طلبك', klarText: 'طلبك جاهز!', send: 'إرسال الطلب', sent: 'تم إرسال الطلب!', notePh: 'رسالة إلى المطبخ (اختياري)', total: 'المجموع', round: 'جولة', all: 'الكل', table: 'طاولة', qty: 'العدد', addExtras: 'اختر الإضافات', addedToTab: 'أُضيف إلى حسابك!', order: 'اطلب', review: 'مراجعة الطلب', remove: 'إزالة', keep: 'متابعة الطلب' },
+  sv: { menu: 'Meny', kitchen: 'Kök', owner: 'Restaurang', lunchTitle: 'Dagens lunch', lunchText: 'Måndag–fredag 11.00–15.00 · Alla rätter 129 kr inkl. dryck', allergy: 'Har du allergi mot något? Fråga personalen.', eatHere: 'Äta här', takeaway: 'Ta med', eatHereD: 'Beställ till ditt bord', takeawayD: 'Beställ för avhämtning', tableNum: 'Bordsnummer', yourName: 'Ditt namn (valfritt)', start: 'Fortsätt', openTab: 'Öppen nota', viewTab: 'Visa notan', hideTab: 'Dölj notan', reqBill: 'Be om notan', billSent: 'Personalen är på väg med notan', callStaff: 'Tillkalla personal', staffCalled: 'Personal tillkallad', leave: 'Lämna bordet', thanks: 'Tack för besöket!', thanksText: 'Notan är stängd. Välkommen åter!', review: 'Lämna gärna ett omdöme på Google', status: { ny: 'Mottagen', tillagas: 'Tillagas', klar: 'Klar', avbruten: 'Avbruten' }, pickup: 'HÄMTNUMMER', soundNote: 'Ha ljudet på så hör du när beställningen är klar', klarText: 'Din beställning är klar!', send: 'Skicka beställning', sent: 'Beställningen är skickad!', notePh: 'Meddelande till köket (valfritt)', total: 'Totalt', round: 'Omgång', all: 'Alla', table: 'Bord', qty: 'Antal', addExtras: 'Välj tillval', addedToTab: 'Tillagt på notan!', order: 'Beställ', review: 'Granska beställningen', remove: 'Ta bort', keep: 'Fortsätt beställa', itemNotePh: 'Önskemål för rätten (t.ex. utan lök, extra ost)' },
+  en: { menu: 'Menu', kitchen: 'Kitchen', owner: 'Restaurant', lunchTitle: "Today's lunch", lunchText: 'Monday–Friday 11.00–15.00 · All dishes 129 kr incl. drink', allergy: 'Do you have an allergy? Please ask the staff.', eatHere: 'Eat here', takeaway: 'Takeaway', eatHereD: 'Order to your table', takeawayD: 'Order for pickup', tableNum: 'Table number', yourName: 'Your name (optional)', start: 'Continue', openTab: 'Open tab', viewTab: 'View the tab', hideTab: 'Hide the tab', reqBill: 'Ask for the bill', billSent: 'The staff is on the way with your bill', callStaff: 'Call staff', staffCalled: 'Staff called', leave: 'Leave the table', thanks: 'Thank you for your visit!', thanksText: 'The tab is closed. Welcome back!', review: 'Please leave us a Google review', status: { ny: 'Received', tillagas: 'Being prepared', klar: 'Ready', avbruten: 'Cancelled' }, pickup: 'PICKUP NUMBER', soundNote: 'Keep the sound on so you hear when your order is ready', klarText: 'Your order is ready!', send: 'Send order', sent: 'Order sent!', notePh: 'Message to the kitchen (optional)', total: 'Total', round: 'Round', all: 'All', table: 'Table', qty: 'Qty', addExtras: 'Choose extras', addedToTab: 'Added to your tab!', order: 'Order', review: 'Review your order', remove: 'Remove', keep: 'Keep ordering', itemNotePh: 'Requests for this dish (e.g. no onion, extra cheese)' },
+  ar: { menu: 'القائمة', kitchen: 'المطبخ', owner: 'المطعم', lunchTitle: 'غداء اليوم', lunchText: 'الاثنين–الجمعة 11.00–15.00 · كل الأطباق 129 كروناً شاملاً المشروب', allergy: 'هل لديك حساسية من شيء؟ اسأل الموظفين.', eatHere: 'أكل هنا', takeaway: 'أخذ معي', eatHereD: 'اطلب إلى طاولتك', takeawayD: 'اطلب للاستلام', tableNum: 'رقم الطاولة', yourName: 'اسمك (اختياري)', start: 'متابعة', openTab: 'حساب مفتوح', viewTab: 'عرض الحساب', hideTab: 'إخفاء الحساب', reqBill: 'طلب الفاتورة', billSent: 'الموظف في طريقه إليكم بالفاتورة', callStaff: 'استدعاء الموظف', staffCalled: 'تم استدعاء الموظف', leave: 'مغادرة الطاولة', thanks: 'شكراً لزيارتكم!', thanksText: 'أُغلق الحساب. أهلاً بكم من جديد!', review: 'قيّمنا على Google', status: { ny: 'تم الاستلام', tillagas: 'يُحضَّر', klar: 'جاهز', avbruten: 'ملغي' }, pickup: 'رقم الاستلام', soundNote: 'أبقِ الصوت يعمل لتسمع عندما يجهز طلبك', klarText: 'طلبك جاهز!', send: 'إرسال الطلب', sent: 'تم إرسال الطلب!', notePh: 'رسالة إلى المطبخ (اختياري)', total: 'المجموع', round: 'جولة', all: 'الكل', table: 'طاولة', qty: 'العدد', addExtras: 'اختر الإضافات', addedToTab: 'أُضيف إلى حسابك!', order: 'اطلب', review: 'مراجعة الطلب', remove: 'إزالة', keep: 'متابعة الطلب', itemNotePh: 'طلبات خاصة لهالطبق (متل: بدون بصل، جبنة زيادة)' },
 };
 let lang = localStorage.getItem('qm-lang') || 'sv';
 const T = () => I18N[lang] || I18N.sv;
@@ -99,12 +99,14 @@ function openDishExtras(dishId) {
   const extrasHtml = (d.extras || []).length ? `<div style="font-weight:600;margin-bottom:4px;">${T().addExtras}</div>` + d.extras.map(e => `
     <label><span>${esc(e.name)} (+${kr(e.price)})</span><input type="checkbox" data-ex="${e.id}"></label>`).join('') : '';
   box.innerHTML = `<div class="extras-box">${extrasHtml}
+    <input type="text" data-note placeholder="${T().itemNotePh}" style="margin-top:6px;">
     <div class="qtyrow"><button data-q="-1">−</button><span><b class="qv">1</b> × ${esc(d.name)}</span><button data-q="1">+</button>
     <button class="btn small" style="margin-inline-start:auto;" data-confirm>${T().order}</button></div></div>`;
   box.querySelectorAll('[data-ex]').forEach(cb => cb.addEventListener('change', () => { cb.checked ? chosen.add(cb.dataset.ex) : chosen.delete(cb.dataset.ex); }));
   box.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { qty = Math.max(1, Math.min(20, qty + Number(b.dataset.q))); box.querySelector('.qv').textContent = qty; }));
   box.querySelector('[data-confirm]').addEventListener('click', () => {
-    cart.push({ dishId, qty, extras: [...chosen] });
+    const noteEl = box.querySelector('[data-note]');
+    cart.push({ dishId, qty, extras: [...chosen], note: noteEl ? noteEl.value.trim() : '' });
     box.innerHTML = ''; updateCartbar();
   });
 }
@@ -158,6 +160,7 @@ function renderCartLines() {
     const exNames = ci.extras.map(eid => { const e = (d.extras || []).find(x => x.id === eid); return e ? `${esc(e.name)} (+${kr(e.price)})` : ''; }).filter(Boolean);
     return `<div style="padding:8px 0;border-bottom:1px dashed var(--line);">
       <div class="line" style="border-bottom:0;padding:0;"><span><b>${esc(d.name)}</b>${exNames.length ? `<div class="small muted">+ ${exNames.join(', ')}</div>` : ''}</span><span><b>${kr(cartLineTotal(ci))}</b></span></div>
+      <input type="text" data-cnote="${i}" value="${esc(ci.note || '')}" placeholder="${T().itemNotePh}" style="margin-top:6px;">
       <div class="qtyrow"><button data-cq="${i}|-1">−</button><span><b>${ci.qty}</b></span><button data-cq="${i}|1">+</button>
       <button class="btn ghost small" style="margin-inline-start:auto;" data-rm="${i}">${T().remove}</button></div>
     </div>`;
@@ -171,6 +174,9 @@ function renderCartLines() {
   box.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
     cart.splice(Number(b.dataset.rm), 1);
     renderCartLines(); updateCartbar();
+  }));
+  box.querySelectorAll('[data-cnote]').forEach(inp => inp.addEventListener('input', () => {
+    const it = cart[Number(inp.dataset.cnote)]; if (it) it.note = inp.value;
   }));
 }
 function openCartReview() {
@@ -254,7 +260,7 @@ function renderEntry() {
   }
 }
 function orderLinesHtml(o) {
-  return o.items.map(it => `<div class="line"><span>${it.qty} × ${esc(it.name)}${it.extras && it.extras.length ? `<div class="small muted">+ ${it.extras.map(e => esc(e.name)).join(', ')}</div>` : ''}</span><span>${kr(it.qty * (it.price + (it.extras || []).reduce((a, e) => a + e.price, 0)))}</span></div>`).join('');
+  return o.items.map(it => `<div class="line"><span>${it.qty} × ${esc(it.name)}${it.extras && it.extras.length ? `<div class="small muted">+ ${it.extras.map(e => esc(e.name)).join(', ')}</div>` : ''}${it.note ? `<div class="small" style="color:var(--accent2);">✎ ${esc(it.note)}</div>` : ''}</span><span>${kr(it.qty * (it.price + (it.extras || []).reduce((a, e) => a + e.price, 0)))}</span></div>`).join('');
 }
 function renderSessionTab(tab) {
   const el = $('#sessionArea');
@@ -266,7 +272,7 @@ function renderSessionTab(tab) {
   thanksShown = false;
   const prevNote = $('#orderNote');
   const noteFocused = !!prevNote && document.activeElement === prevNote;
-  if (prevNote) cartNote = prevNote.value;
+  if (noteFocused) cartNote = prevNote.value; // only a field being typed in may overwrite — a stale rendered value must not clobber a newer note from the review sheet
   el.innerHTML = `<div class="card">
     <h2>${T().table} ${tab.bord}</h2>
     <div class="sub">${T().openTab} · ${T().total}: <b>${kr(tab.total)}</b> · ${tab.orders.length} ${T().round.toLowerCase() === 'round' ? 'order(s)' : ''}</div>
@@ -343,7 +349,7 @@ function kitchenCard(o) {
     <div class="khead"><span class="ktitle">${title}</span><span class="wait" data-wait="${o.createdAt}">0:00</span></div>
     ${o.round && o.round > 1 ? `<span class="badge">Omgång ${o.round} — extra beställning</span>` : ''}
     ${o.name ? `<div class="muted">${esc(o.name)}</div>` : ''}
-    <div class="kitems">${o.items.map(it => `<div>${it.qty} × ${esc(it.name)}${it.extras && it.extras.length ? `<div class="small" style="color:var(--accent2);">+ ${it.extras.map(e => esc(e.name)).join(', ')}</div>` : ''}</div>`).join('')}</div>
+    <div class="kitems">${o.items.map(it => `<div>${it.qty} × ${esc(it.name)}${it.extras && it.extras.length ? `<div class="small" style="color:var(--accent2);">+ ${it.extras.map(e => esc(e.name)).join(', ')}</div>` : ''}${it.note ? `<div class="small" style="color:var(--accent2);">✎ ${esc(it.note)}</div>` : ''}</div>`).join('')}</div>
     ${o.note ? `<div>📝 ${esc(o.note)}</div>` : ''}
     <div class="row" style="margin-top:8px;">
       ${o.status === 'ny' ? `<button class="btn" data-kact="tillagas" data-kid="${o.id}">Börja tillaga</button>` : `<button class="btn green" data-kact="klar" data-kid="${o.id}">Markera klar</button>`}
