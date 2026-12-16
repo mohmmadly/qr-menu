@@ -304,9 +304,17 @@ async function pollCustomer(force) {
     if (session.mode === 'table') {
       const r = await api(`/api/tab?tab=${encodeURIComponent(session.tabId || '')}&bord=${session.bord}`);
       if (r.tab) { checkKlar(r.tab.orders); renderSessionTab(r.tab); }
+      else { // saved session no longer exists on the server (data reset) → back to the start choice
+        session = null; saveSession(); cart = []; updateCartbar(); entryMode = null; thanksShown = false;
+        $('#sessionArea').innerHTML = ''; renderEntry();
+      }
     } else if (session.orderIds.length) {
       const r = await api('/api/order-status?ids=' + session.orderIds.join(','));
-      checkKlar(r.orders); renderSessionTakeaway(r.orders);
+      if (r.orders && r.orders.length) { checkKlar(r.orders); renderSessionTakeaway(r.orders); }
+      else { // takeaway orders no longer exist on the server → back to the start choice
+        session = null; saveSession(); cart = []; updateCartbar(); entryMode = null; thanksShown = false;
+        $('#sessionArea').innerHTML = ''; renderEntry();
+      }
     }
   } catch (e) {}
 }
