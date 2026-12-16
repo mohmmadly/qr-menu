@@ -342,6 +342,8 @@ function kitchenCard(o) {
       <button class="btn ${cancelArm[o.id] ? 'red' : 'ghost'}" data-kact="avbryt" data-kid="${o.id}">${cancelArm[o.id] ? 'Ja, avbryt' : 'Avbryt'}</button>
     </div></div>`;
 }
+let kitchenSignalsKnown = new Set();
+let kitchenPolled = false;
 async function pollKitchen() {
   if (!kitchenToken || currentView !== 'kitchen') return;
   try {
@@ -349,6 +351,18 @@ async function pollKitchen() {
     const newIds = r.active.filter(o => o.status === 'ny' && !kitchenKnown.has(o.id));
     if (kitchenKnown.size && newIds.length) beep(3, 760);
     r.active.concat(r.done).forEach(o => kitchenKnown.add(o.id));
+    const sigs = r.signals || [];
+    const sigKeys = new Set();
+    sigs.forEach(s => { if (s.bill) sigKeys.add(s.tabId + ':bill'); if (s.staff) sigKeys.add(s.tabId + ':staff'); });
+    if (kitchenPolled && [...sigKeys].some(k => !kitchenSignalsKnown.has(k))) beep(4, 620);
+    kitchenSignalsKnown = sigKeys; kitchenPolled = true;
+    $('#kitchenSignals').innerHTML = sigs.map(s => `
+      ${s.bill ? `<div class="sigcard"><span>🧾 Bord ${s.bord} — Be om notan</span><button class="btn small" data-sig="${s.tabId}" data-which="bill">Kvittera</button></div>` : ''}
+      ${s.staff ? `<div class="sigcard"><span>🔔 Bord ${s.bord} — Tillkalla personal</span><button class="btn small" data-sig="${s.tabId}" data-which="staff">Kvittera</button></div>` : ''}`).join('');
+    $$('#kitchenSignals [data-sig]').forEach(b => b.addEventListener('click', async () => {
+      try { await api('/api/kitchen/clear-flags', { token: kitchenToken, body: { tabId: b.dataset.sig, which: b.dataset.which } }); } catch (e) {}
+      pollKitchen();
+    }));
     $('#kitchenOrders').innerHTML = r.active.map(kitchenCard).join('') || '<p class="muted">Inga aktiva beställningar.</p>';
     $('#kitchenDone').innerHTML = r.done.map(o => `<div class="line"><span>${o.kind === 'takeaway' ? 'Hämtnummer ' + o.pickupNumber : 'Bord ' + o.bord} · ${o.items.map(i => i.qty + '× ' + esc(i.name)).join(', ')}</span><span class="status ${o.status}">${({ klar: 'Klar', avbruten: 'Avbruten' })[o.status]}</span></div>`).join('');
     bindKitchenButtons();

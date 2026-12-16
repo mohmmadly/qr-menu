@@ -92,3 +92,7 @@ label { font-size: 14px; color: var(--muted); }
 #cartOverlay.show { display: flex; }
 #cartOverlay .sheet { background: var(--surface); color: var(--text); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 18px; }
 #cartbar .inner > div:first-child { cursor: pointer; }
+
+/* kitchen service signals (bill / call staff) */
+.sigcard { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #fff; border: 2px solid #ffb020; border-radius: 14px; padding: 14px 16px; margin: 12px 0; font-size: 19px; font-weight: 700; animation: sigflash 0.8s infinite alternate; }
+@keyframes sigflash { from { background: #7c2d12; } to { background: #b45309; } }
