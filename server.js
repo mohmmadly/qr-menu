@@ -289,7 +289,7 @@ function buildItems(rawItems) {
       const e = (d.extras || []).find(x => x.id === eid);
       if (e) extras.push({ name: e.name, price: e.price });
     }
-    items.push({ dishId: d.id, name: d.name, price: d.price, qty: Math.max(1, Math.min(20, Number(ri.qty) || 1)), extras });
+    items.push({ dishId: d.id, name: d.name, price: d.price, qty: Math.max(1, Math.min(20, Number(ri.qty) || 1)), extras, note: String(ri.note || '').slice(0, 200) });
   }
   return items;
 }
