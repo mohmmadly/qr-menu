@@ -331,7 +331,7 @@ async function api(req, res, url) {
   if (p === '/api/tab/request-bill' || p === '/api/tab/call-staff') {
     const tab = state.tabs.find(t => t.id === body.tabId && t.open);
     if (!tab) return sendJson(res, 400, { error: 'Ingen öppen nota.' });
-    if (p.endsWith('request-bill')) tab.billRequested = true; else tab.staffRequested = true;
+    if (p.endsWith('request-bill')) { tab.billRequested = true; tab.billAt = Date.now(); } else { tab.staffRequested = true; tab.staffAt = Date.now(); }
     save();
     return sendJson(res, 200, { tab: publicTab(tab) });
   }
@@ -347,7 +347,18 @@ async function api(req, res, url) {
     if (authRole(req) !== 'kitchen' && authRole(req) !== 'owner') return sendJson(res, 401, { error: 'Logga in.' });
     const active = state.orders.filter(o => o.createdAt >= state.dayStart && (o.status === 'ny' || o.status === 'tillagas')).sort((a, b) => a.createdAt - b.createdAt).map(publicOrder);
     const done = state.orders.filter(o => o.createdAt >= state.dayStart && (o.status === 'klar' || o.status === 'avbruten')).sort((a, b) => b.createdAt - a.createdAt).slice(0, 10).map(publicOrder);
-    return sendJson(res, 200, { active, done });
+    const signals = state.tabs.filter(t => t.open && (t.billRequested || t.staffRequested)).map(t => ({ tabId: t.id, bord: t.bord, bill: !!t.billRequested, staff: !!t.staffRequested, billAt: t.billAt || null, staffAt: t.staffAt || null }));
+    return sendJson(res, 200, { active, done, signals });
+  }
+  if (p === '/api/kitchen/clear-flags') {
+    if (authRole(req) !== 'kitchen' && authRole(req) !== 'owner') return sendJson(res, 401, { error: 'Logga in.' });
+    const tab = state.tabs.find(t => t.id === body.tabId);
+    if (tab) {
+      if (body.which !== 'staff') { tab.billRequested = false; tab.billAt = null; }
+      if (body.which !== 'bill') { tab.staffRequested = false; tab.staffAt = null; }
+      save();
+    }
+    return sendJson(res, 200, { ok: true });
   }
   if (p === '/api/kitchen/status') {
     if (authRole(req) !== 'kitchen' && authRole(req) !== 'owner') return sendJson(res, 401, { error: 'Logga in.' });
