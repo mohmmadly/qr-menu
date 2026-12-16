@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Istanbul Kolgrill – Digital meny</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">Istanbul Kolgrill</h1>
+  <div class="sub" id="headSub">Sankt Olofsgatan 54, Falköping · Mån–fre 11.00–22.00 · Lör–sön 12.00–22.00</div>
+</header>
+<div class="bar">
+  <div class="seg" id="navSeg">
+    <button data-view="menu" class="on" id="navMenu">Meny</button>
+    <button data-view="kitchen" id="navKitchen">Kök</button>
+    <button data-view="owner" id="navOwner">Restaurang</button>
+  </div>
+  <div class="seg" id="langSeg">
+    <button data-lang="sv">SV</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="ar">عربي</button>
+  </div>
+</div>
+
+<main>
+  <!-- ============ CUSTOMER MENU ============ -->
+  <section id="view-menu">
+    <div class="card" id="lunchCard">
+      <h2 id="lunchTitle">Dagens lunch</h2>
+      <div class="sub" id="lunchText">Måndag–fredag 11.00–15.00 · Alla rätter 129 kr inkl. dryck</div>
+    </div>
+    <div class="sub center" id="allergyLine" style="margin:6px 0;">Har du allergi mot något? Fråga personalen.</div>
+
+    <!-- entry / session area -->
+    <div id="entryArea"></div>
+    <div id="sessionArea"></div>
+
+    <div class="chips" id="catChips"></div>
+    <div class="card" style="padding-top:6px; padding-bottom:6px;"><div id="dishList"></div></div>
+  </section>
+
+  <!-- ============ KITCHEN ============ -->
+  <section id="view-kitchen" class="hidden">
+    <div id="kitchenGate" class="card">
+      <h2>Köksvyn är låst</h2>
+      <p class="sub">Skriv in kökets PIN-kod för att öppna köksdisplayen. Standardkoden är 0000 tills ägaren byter den.</p>
+      <label>Kökets PIN-kod</label>
+      <input id="kitchenPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      <div class="err" id="kitchenErr"></div>
+      <button class="btn" id="kitchenLoginBtn">Lås upp köksvyn</button>
+    </div>
+    <div id="kitchenMain" class="hidden">
+      <div class="row" style="margin-top:10px;">
+        <h2 style="font-family:Georgia,serif; margin:0;">Köket</h2>
+        <button class="btn ghost small" id="kitchenLockBtn" style="flex:none;">Lås köket</button>
+      </div>
+      <div id="kitchenOrders"></div>
+      <h3 class="muted" style="margin-top:22px;">Senast klart &amp; avbrutet</h3>
+      <div id="kitchenDone"></div>
+    </div>
+  </section>
+
+  <!-- ============ OWNER ============ -->
+  <section id="view-owner" class="hidden">
+    <div id="ownerGate" class="card">
+      <h2>Restaurang</h2>
+      <div id="ownerSetWrap" class="hidden">
+        <p class="sub">Ingen ägar-PIN är satt ännu. Skapa en PIN (4–8 siffror) — den låser upp ägarvyn.</p>
+        <label>Skapa ägar-PIN</label>
+        <input id="ownerNewPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      </div>
+      <div id="ownerLoginWrap" class="hidden">
+        <label>Ägar-PIN</label>
+        <input id="ownerPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+      </div>
+      <div class="err" id="ownerErr"></div>
+      <button class="btn" id="ownerGateBtn">Lås upp</button>
+    </div>
+
+    <div id="ownerMain" class="hidden">
+      <div class="row" style="margin-top:10px;">
+        <h2 style="font-family:Georgia,serif; margin:0;">Översikt</h2>
+        <button class="btn ghost small" id="ownerLockBtn" style="flex:none;">Lås</button>
+      </div>
+      <div class="tiles" id="ownerTiles"></div>
+
+      <div id="panel-orders" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <div class="row"><h3 style="margin:10px 0;">Beställningar</h3><label style="flex:none;"><input type="checkbox" id="soundToggle" checked style="width:18px;height:18px;vertical-align:-3px;"> Ljudsignal</label></div>
+        <div id="ownerOrders"></div>
+      </div>
+
+      <div id="panel-tabs" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <h3 style="margin:10px 0;">Bordsnotor</h3>
+        <div id="ownerTabs"></div>
+      </div>
+
+      <div id="panel-add" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <h3 style="margin:10px 0;" id="dishFormTitle">Lägg till rätt</h3>
+        <div class="card">
+          <input type="hidden" id="df-id">
+          <label>Namn *</label><input id="df-name" type="text">
+          <label>Ingredienser &amp; beskrivning</label><textarea id="df-desc" rows="2"></textarea>
+          <div class="row">
+            <div><label>Pris (kr) *</label><input id="df-price" type="number" min="1" value="129"></div>
+            <div><label>Kategori</label><input id="df-category" type="text" value="Grill"></div>
+          </div>
+          <label>Taggar (kommaseparerade)</label><input id="df-tags" type="text" placeholder="t.ex. Stark, Vegetarisk">
+          <label>Foto (valfritt — förminskas automatiskt)</label>
+          <input id="df-photo" type="file" accept="image/*">
+          <div id="df-photoPreview"></div>
+          <label>Tillval (betalda extra)</label>
+          <div id="df-extras"></div>
+          <button class="btn ghost small" id="df-addExtra" type="button">+ Lägg till tillval</button>
+          <div class="err" id="df-err"></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn" id="df-save">Spara rätten</button>
+            <button class="btn ghost" id="df-cancel" type="button">Avbryt</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-menu" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <h3 style="margin:10px 0;">Hantera menyn</h3>
+        <div id="ownerMenuList"></div>
+      </div>
+
+      <div id="panel-stats" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <h3 style="margin:10px 0;">Statistik &amp; försäljning</h3>
+        <div id="ownerStats"></div>
+        <h3 style="margin:16px 0 6px;">Tidigare dagar</h3>
+        <div id="ownerArchive"></div>
+      </div>
+
+      <div id="panel-qr" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <h3 style="margin:10px 0;">QR-koder</h3>
+        <div class="card">
+          <label>Webbadress (bas-URL) som koderna pekar på</label>
+          <input id="qrBase" type="text" placeholder="https://din-restaurang.example">
+          <button class="btn small" id="qrSave">Spara adress</button>
+          <span class="ok" id="qrSaved"></span>
+          <p class="sub small">Lämna tomt för att använda adressen du är inloggad på just nu. Skriv ut koderna och sätt den allmänna vid kassan och en bordskod på varje bord.</p>
+          <button class="btn ghost small" onclick="window.print()">Skriv ut koderna</button>
+        </div>
+        <div id="qrPrint"><div class="qrgrid" id="qrGrid"></div></div>
+      </div>
+
+      <div id="panel-settings" class="owner-panel hidden">
+        <button class="btn ghost small backBtn">← Till översikten</button>
+        <h3 style="margin:10px 0;">Inställningar</h3>
+        <div class="card">
+          <h3>Länk till Google-omdöme</h3>
+          <p class="sub small">Visas för gästen när notan stängs («Tack för besöket!»).</p>
+          <input id="setReview" type="text" placeholder="https://g.page/...">
+          <button class="btn small" id="setReviewSave">Spara</button> <span class="ok" id="setReviewOk"></span>
+        </div>
+        <div class="card">
+          <h3>Byt ägar-PIN</h3>
+          <label>Nuvarande PIN</label><input id="cp-cur" type="password" inputmode="numeric">
+          <label>Ny PIN (4–8 siffror)</label><input id="cp-new" type="password" inputmode="numeric">
+          <div class="err" id="cp-err"></div>
+          <button class="btn small" id="cp-save">Byt PIN</button>
+        </div>
+        <div class="card">
+          <h3>Kökets PIN-kod</h3>
+          <p class="sub small" id="kp-note">Kökspersonalen låser upp köksvyn (Kök) med den här koden.</p>
+          <label>Din ägar-PIN</label><input id="kp-owner" type="password" inputmode="numeric">
+          <label>Kökets nya PIN (4–8 siffror)</label><input id="kp-new" type="password" inputmode="numeric">
+          <div class="err" id="kp-err"></div>
+          <button class="btn small" id="kp-save">Sätt köks-PIN</button>
+        </div>
+        <div class="card">
+          <h3>Avsluta dagen</h3>
+          <p class="sub">Alla öppna notor stängs och beställningslistor, notor och dagens statistik börjar om från noll. Ingenting raderas — dagens försäljning sparas under «Tidigare dagar».</p>
+          <label>Ägar-PIN</label><input id="ed-pin" type="password" inputmode="numeric">
+          <div class="err" id="ed-err"></div>
+          <button class="btn red" id="ed-btn">Avsluta dagen / Börja ny dag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="cartbar"><div class="inner">
+  <div><div id="cartSummary" style="font-weight:700;"></div><div class="sub small" id="cartNote"></div></div>
+  <button class="btn" id="cartSend">Skicka beställning</button>
+</div></div>
+
+<div id="klarOverlay"><div>
+  <div class="big" id="klarText">Din beställning är klar!</div>
+  <div class="num" id="klarNum"></div>
+  <button class="btn" id="klarClose" style="margin-top:18px;">OK</button>
+</div></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
