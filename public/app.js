@@ -455,6 +455,15 @@ $$('.backBtn').forEach(b => b.addEventListener('click', () => {
   $('#ownerTiles').classList.remove('hidden');
   renderTiles();
 }));
+/* The owner view auto-refreshes every 8s. Never overwrite a field the owner
+   is typing in (or has typed in but not saved yet) — that wiped the kitchen
+   note for customers and would do the same to these two settings fields. */
+function setFieldIfClean(sel, value) {
+  const el = $(sel);
+  if (el.dataset.dirty || document.activeElement === el) return;
+  el.value = value;
+}
+['#setReview', '#qrBase'].forEach(sel => $(sel).addEventListener('input', e => { e.target.dataset.dirty = '1'; }));
 function renderOpenPanel() {
   if (!ownerState || !openPanel) return;
   if (openPanel === 'orders') renderOwnerOrders();
@@ -462,7 +471,7 @@ function renderOpenPanel() {
   if (openPanel === 'menu') renderOwnerMenu();
   if (openPanel === 'stats') renderOwnerStats();
   if (openPanel === 'qr') renderOwnerQr();
-  if (openPanel === 'settings') { $('#setReview').value = ownerState.settings.reviewUrl || ''; $('#kp-note').textContent = ownerState.settings.kitchenPinIsDefault ? 'Kökets PIN är fortfarande standardkoden 0000. Byt den gärna här.' : 'Kökspersonalen låser upp köksvyn (Kök) med den här koden.'; }
+  if (openPanel === 'settings') { setFieldIfClean('#setReview', ownerState.settings.reviewUrl || ''); $('#kp-note').textContent = ownerState.settings.kitchenPinIsDefault ? 'Kökets PIN är fortfarande standardkoden 0000. Byt den gärna här.' : 'Kökspersonalen låser upp köksvyn (Kök) med den här koden.'; }
 }
 function statusSv(s) { return ({ ny: 'Mottagen', tillagas: 'Tillagas', klar: 'Klar', avbruten: 'Avbruten' })[s]; }
 function renderOwnerOrders() {
@@ -559,13 +568,19 @@ function renderOwnerMenu() {
 }
 function renderOwnerStats() {
   const s = ownerState.stats;
+  const x = ownerState.statsX || { month: { total: 0, orderCount: 0, topDishes: [] }, days: [], customers: [] };
   $('#ownerStats').innerHTML = `<div class="card"><h2>${kr(s.total)}</h2><div class="sub">Dagens försäljning · ${s.orderCount} beställningar</div>
-    <h3 style="margin-top:12px;">Mest beställda rätter</h3>${s.topDishes.map(d => `<div class="line"><span>${esc(d.name)}</span><span>${d.qty} st</span></div>`).join('') || '<p class="muted">Inget ännu.</p>'}</div>`;
+    <h3 style="margin-top:12px;">Mest beställda rätter idag</h3>${s.topDishes.map(d => `<div class="line"><span>${esc(d.name)}</span><span>${d.qty} st</span></div>`).join('') || '<p class="muted">Inget ännu.</p>'}</div>
+  <div class="card"><h2>${kr(x.month.total)}</h2><div class="sub">Denna månads försäljning · ${x.month.orderCount} beställningar</div>
+    <h3 style="margin-top:12px;">Mest beställda rätter denna månad</h3>${x.month.topDishes.map(d => `<div class="line"><span>${esc(d.name)}</span><span>${d.qty} st</span></div>`).join('') || '<p class="muted">Inget ännu.</p>'}</div>
+  <div class="card"><h3>Per dag — denna månad</h3>${x.days.map(d => `<div class="line"><span>${esc(d.date)}</span><span>${d.orderCount} best. · <b>${kr(d.total)}</b></span></div>`).join('') || '<p class="muted">Inget ännu.</p>'}</div>
+  <div class="card"><h3>Återkommande kunder</h3>${x.customers.map(c => `<div class="line"><span>${esc(c.name)}</span><span>${c.visits} besök · ${kr(c.total)}</span></div>`).join('') || '<p class="muted">Inga namngivna kunder ännu.</p>'}
+    <div class="small muted" style="margin-top:6px;">Räknas på namnet kunden själv anger vid beställning (valfritt) — kunder utan namn syns inte här. En bordsnota räknas som ett besök.</div></div>`;
   $('#ownerArchive').innerHTML = ownerState.archive.map(a => `<div class="card"><div class="row" style="justify-content:space-between;"><b>${esc(a.date)}</b><b>${kr(a.total)}</b></div><div class="small muted">${a.orderCount} beställningar${a.topDishes && a.topDishes.length ? ' · Mest: ' + a.topDishes.map(d => esc(d.name) + ' ×' + d.qty).join(', ') : ''}</div></div>`).join('') || '<p class="muted">Inga tidigare dagar arkiverade ännu.</p>';
 }
 function renderOwnerQr() {
   const base = (ownerState.settings.baseUrl || location.origin).replace(/\/$/, '');
-  $('#qrBase').value = ownerState.settings.baseUrl || '';
+  setFieldIfClean('#qrBase', ownerState.settings.baseUrl || '');
   const qr = u => 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(u);
   const cards = [`<div class="qrcard"><img src="${qr(base + '/')}" alt="QR"><div class="qt">Allmän kod — vid kassan</div><div class="ql">${esc(base)}/</div></div>`];
   for (let n = 1; n <= 8; n++) {
@@ -574,8 +589,8 @@ function renderOwnerQr() {
   }
   $('#qrGrid').innerHTML = cards.join('');
 }
-$('#qrSave').addEventListener('click', async () => { await api('/api/owner/settings', { token: ownerToken, body: { settings: { baseUrl: $('#qrBase').value.trim() } } }); $('#qrSaved').textContent = 'Sparat ✓'; await loadOwnerState(); renderOwnerQr(); setTimeout(() => $('#qrSaved').textContent = '', 2000); });
-$('#setReviewSave').addEventListener('click', async () => { await api('/api/owner/settings', { token: ownerToken, body: { settings: { reviewUrl: $('#setReview').value.trim() } } }); MENU.reviewUrl = $('#setReview').value.trim(); $('#setReviewOk').textContent = 'Sparat ✓'; setTimeout(() => $('#setReviewOk').textContent = '', 2000); });
+$('#qrSave').addEventListener('click', async () => { await api('/api/owner/settings', { token: ownerToken, body: { settings: { baseUrl: $('#qrBase').value.trim() } } }); delete $('#qrBase').dataset.dirty; $('#qrSaved').textContent = 'Sparat ✓'; await loadOwnerState(); renderOwnerQr(); setTimeout(() => $('#qrSaved').textContent = '', 2000); });
+$('#setReviewSave').addEventListener('click', async () => { await api('/api/owner/settings', { token: ownerToken, body: { settings: { reviewUrl: $('#setReview').value.trim() } } }); delete $('#setReview').dataset.dirty; MENU.reviewUrl = $('#setReview').value.trim(); $('#setReviewOk').textContent = 'Sparat ✓'; setTimeout(() => $('#setReviewOk').textContent = '', 2000); });
 $('#cp-save').addEventListener('click', async () => {
   try { await api('/api/owner/change-pin', { token: ownerToken, body: { currentPin: $('#cp-cur').value, newPin: $('#cp-new').value } }); $('#cp-err').textContent = ''; $('#cp-cur').value = ''; $('#cp-new').value = ''; alert('Ägar-PIN bytt ✓'); }
   catch (e) { $('#cp-err').textContent = e.message; }
