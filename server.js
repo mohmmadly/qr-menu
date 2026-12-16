@@ -142,6 +142,40 @@ function dayStats(fromTs) {
   const topDishes = Object.entries(counts).map(([name, qty]) => ({ name, qty })).sort((a, b) => b.qty - a.qty).slice(0, 5);
   return { total, orderCount: todays.length, topDishes };
 }
+function extendedStats() {
+  const valid = state.orders.filter(o => o.status !== 'avbruten');
+  const monthPrefix = stockholmDayKey(Date.now()).slice(0, 7); // YYYY-MM, Europe/Stockholm
+  const monthOrders = valid.filter(o => stockholmDayKey(o.createdAt).startsWith(monthPrefix));
+  const sum = list => list.reduce((a, o) => a + orderTotal(o), 0);
+  const topOf = list => {
+    const counts = {};
+    for (const o of list) for (const it of o.items) counts[it.name] = (counts[it.name] || 0) + it.qty;
+    return Object.entries(counts).map(([name, qty]) => ({ name, qty })).sort((a, b) => b.qty - a.qty).slice(0, 5);
+  };
+  const byDay = {};
+  for (const o of monthOrders) {
+    const k = stockholmDayKey(o.createdAt);
+    if (!byDay[k]) byDay[k] = { date: k, total: 0, orderCount: 0 };
+    byDay[k].total += orderTotal(o); byDay[k].orderCount += 1;
+  }
+  const days = Object.values(byDay).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const byCustomer = {};
+  for (const o of valid) {
+    const name = String(o.name || '').trim();
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (!byCustomer[key]) byCustomer[key] = { name, visits: 0, orders: 0, total: 0, tabs: new Set() };
+    const c = byCustomer[key];
+    c.orders += 1; c.total += orderTotal(o);
+    if (o.kind === 'takeaway') c.visits += 1; else if (o.tabId) c.tabs.add(o.tabId);
+  }
+  const customers = Object.values(byCustomer).map(c => ({ name: c.name, visits: c.visits + c.tabs.size, orders: c.orders, total: c.total }))
+    .sort((a, b) => b.visits - a.visits || b.total - a.total).slice(0, 10);
+  return {
+    month: { total: sum(monthOrders), orderCount: monthOrders.length, topDishes: topOf(monthOrders) },
+    days, customers,
+  };
+}
 function archiveCurrentDay(label) {
   const s = dayStats(state.dayStart);
   if (s.orderCount > 0) {
@@ -396,7 +430,7 @@ async function api(req, res, url) {
       const orders = state.orders.filter(o => o.createdAt >= state.dayStart).sort((a, b) => b.createdAt - a.createdAt).map(publicOrder);
       return sendJson(res, 200, {
         dishes: state.dishes, tables: state.tables, openTabs, orders,
-        stats: dayStats(state.dayStart), archive: state.archive,
+        stats: dayStats(state.dayStart), statsX: extendedStats(), archive: state.archive,
         settings: { reviewUrl: state.settings.reviewUrl, baseUrl: state.settings.baseUrl, kitchenPinIsDefault: !!state.settings.kitchenPinIsDefault },
         newOrders: state.orders.filter(o => o.createdAt >= state.dayStart && o.status === 'ny').length,
       });
