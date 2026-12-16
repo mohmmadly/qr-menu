@@ -13,6 +13,39 @@ const PORT = process.env.PORT || 3000;
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'data.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+/* Host environment (e.g. Render dashboard → Environment). On hosts with an
+ * ephemeral filesystem (Render free tier: data.json is lost on redeploy,
+ * restart AND spin-down after ~15 min idle) these values are re-applied on
+ * every boot, so the owner/kitchen PINs, the QR base URL and the per-table
+ * codes survive a reset instead of reverting to "first visitor claims the
+ * owner PIN", kitchen 0000 and freshly random table codes.
+ *   OWNER_PIN         4–8 digits; when set, first-visitor PIN creation is off
+ *   KITCHEN_PIN       4–8 digits, different from OWNER_PIN
+ *   BASE_URL          public address used in QR codes, e.g. https://…onrender.com
+ *   TABLE_CODE_SECRET long random string; table codes are derived from it,
+ *                     so printed QR codes stay valid across resets
+ * PINs set here are the source of truth: changing a PIN in the owner UI
+ * lasts only until the next restart on an ephemeral host. */
+function envPin(name) {
+  const v = String(process.env[name] || '').trim();
+  if (!v) return null;
+  if (!/^\d{4,8}$/.test(v)) { console.warn(name + ' ignored: must be 4-8 digits.'); return null; }
+  return v;
+}
+const ENV_OWNER_PIN = envPin('OWNER_PIN');
+const ENV_KITCHEN_PIN = envPin('KITCHEN_PIN');
+const ENV_BASE_URL = String(process.env.BASE_URL || '').trim().replace(/\/+$/, '');
+const TABLE_CODE_SECRET = String(process.env.TABLE_CODE_SECRET || '').trim();
+function tableCodes() {
+  const tables = {};
+  for (let i = 1; i <= 8; i++) {
+    tables[i] = TABLE_CODE_SECRET
+      ? crypto.createHmac('sha256', TABLE_CODE_SECRET).update('bord:' + i).digest('hex').slice(0, 8)
+      : crypto.randomBytes(4).toString('hex');
+  }
+  return tables;
+}
+
 /* ---------------- PIN hashing ---------------- */
 function hashPin(pin) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -32,8 +65,7 @@ function dish(id, name, desc, category, tags) {
   return { id, name, desc, price: 129, category, tags: tags || [], photo: null, available: true, extras: [] };
 }
 function seed() {
-  const tables = {};
-  for (let i = 1; i <= 8; i++) tables[i] = crypto.randomBytes(4).toString('hex');
+  const tables = tableCodes();
   return {
     dishes: [
       dish('adana', 'Adana', 'Kryddat spett av lamm- och nötfärs med ris, grillad tomat, sallad och vitlökssås.', 'Grill', ['Stark']),
@@ -54,11 +86,11 @@ function seed() {
     tabs: [],              // {id, bord, name, open, createdAt, closedAt, billRequested, staffRequested}
     orders: [],            // {id, kind, tabId, bord, pickupNumber, name, items, note, status, createdAt}
     settings: {
-      ownerPinHash: null,                    // owner creates on first use
-      kitchenPinHash: hashPin('0000'),       // default kitchen PIN 0000
-      kitchenPinIsDefault: true,
+      ownerPinHash: ENV_OWNER_PIN ? hashPin(ENV_OWNER_PIN) : null, // else owner creates on first use
+      kitchenPinHash: hashPin(ENV_KITCHEN_PIN || '0000'),
+      kitchenPinIsDefault: !ENV_KITCHEN_PIN,
       reviewUrl: '',
-      baseUrl: '',
+      baseUrl: ENV_BASE_URL,
     },
     dayStart: Date.now(),   // start of current business day instance
     dayKey: stockholmDayKey(Date.now()),
@@ -73,9 +105,24 @@ function save() {
   fs.writeFileSync(tmp, JSON.stringify(state, null, 1));
   fs.renameSync(tmp, DATA_FILE);
 }
+function applyEnvSettings() {
+  // Re-assert host-provided settings on every boot (see env note at top).
+  if (ENV_OWNER_PIN) state.settings.ownerPinHash = hashPin(ENV_OWNER_PIN);
+  if (ENV_KITCHEN_PIN) {
+    state.settings.kitchenPinHash = hashPin(ENV_KITCHEN_PIN);
+    state.settings.kitchenPinIsDefault = false;
+  }
+  if (ENV_BASE_URL) state.settings.baseUrl = ENV_BASE_URL;
+  if (TABLE_CODE_SECRET) state.tables = tableCodes();
+}
 function load() {
   if (fs.existsSync(DATA_FILE)) {
-    try { state = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); return; } catch (e) { /* reseed */ }
+    try {
+      state = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+      applyEnvSettings();
+      save();
+      return;
+    } catch (e) { /* reseed */ }
   }
   state = seed();
   save();
@@ -152,6 +199,33 @@ function authRole(req) {
   const rec = tokens.get(t);
   if (!rec || rec.exp < Date.now()) { tokens.delete(t); return null; }
   return rec.role;
+}
+
+/* PIN guessing guard: 4–8 digit PINs need throttling. After 5 failed
+ * attempts for a role from one address, further attempts from that address
+ * are refused for 15 minutes. In-memory only (a restart clears it), which
+ * still turns an online brute-force of a 4-digit PIN from minutes into
+ * something impractical between restarts. */
+const pinFailures = new Map(); // role|ip -> {count, lockedUntil}
+function clientIp(req) {
+  // Behind Render's proxy the socket address is the proxy's, shared by
+  // everyone; the first X-Forwarded-For entry is the real visitor there.
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return xff || req.socket.remoteAddress || '';
+}
+function pinLocked(req, role) {
+  const rec = pinFailures.get(role + '|' + clientIp(req));
+  return !!(rec && rec.lockedUntil > Date.now());
+}
+function pinFailed(req, role) {
+  const key = role + '|' + clientIp(req);
+  const rec = pinFailures.get(key) || { count: 0, lockedUntil: 0 };
+  rec.count += 1;
+  if (rec.count >= 5) { rec.lockedUntil = Date.now() + 15 * 60 * 1000; rec.count = 0; }
+  pinFailures.set(key, rec);
+}
+function pinSucceeded(req, role) {
+  pinFailures.delete(role + '|' + clientIp(req));
 }
 
 /* ---------------- HTTP plumbing ---------------- */
@@ -264,7 +338,9 @@ async function api(req, res, url) {
 
   /* ----- kitchen ----- */
   if (p === '/api/kitchen/login') {
-    if (!verifyPin(body.pin, state.settings.kitchenPinHash)) return sendJson(res, 403, { error: 'Fel PIN-kod.' });
+    if (pinLocked(req, 'kitchen')) return sendJson(res, 429, { error: 'För många försök. Vänta 15 minuter.' });
+    if (!verifyPin(body.pin, state.settings.kitchenPinHash)) { pinFailed(req, 'kitchen'); return sendJson(res, 403, { error: 'Fel PIN-kod.' }); }
+    pinSucceeded(req, 'kitchen');
     return sendJson(res, 200, { token: issueToken('kitchen'), isDefault: !!state.settings.kitchenPinIsDefault });
   }
   if (p === '/api/kitchen/orders') {
@@ -295,7 +371,9 @@ async function api(req, res, url) {
     return sendJson(res, 200, { token: issueToken('owner') });
   }
   if (p === '/api/owner/login') {
-    if (!verifyPin(body.pin, state.settings.ownerPinHash)) return sendJson(res, 403, { error: 'Fel PIN-kod.' });
+    if (pinLocked(req, 'owner')) return sendJson(res, 429, { error: 'För många försök. Vänta 15 minuter.' });
+    if (!verifyPin(body.pin, state.settings.ownerPinHash)) { pinFailed(req, 'owner'); return sendJson(res, 403, { error: 'Fel PIN-kod.' }); }
+    pinSucceeded(req, 'owner');
     return sendJson(res, 200, { token: issueToken('owner') });
   }
   // everything below needs owner role
